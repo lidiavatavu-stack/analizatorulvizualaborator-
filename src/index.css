@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+:root {
+  --paper-bg: #f6f4f0;
+  --paper-surface: #ffffff;
+  --paper-muted: #ede9df;
+  --paper-border: #dcd6c8;
+  --ink-primary: #1a1815;
+  --ink-secondary: #534e45;
+  --ink-muted: #766f63;
+  --amber-accent: #b45309;
+  --amber-bright: #d97706;
+  --amber-highlight: #fde68a;
+  --emerald-ok: #047857;
+  --coral-err: #b91c1c;
+  --azure-info: #0369a1;
+  --font-sans: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.ces-high-contrast {
+  --paper-bg: #ffffff;
+  --paper-surface: #ffffff;
+  --paper-muted: #f3f4f6;
+  --paper-border: #111827;
+  --ink-primary: #000000;
+  --ink-secondary: #111827;
+  --ink-muted: #374151;
+  --amber-accent: #92400e;
+  --amber-bright: #b45309;
+  --amber-highlight: #fde047;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--paper-bg);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ces-simplified-body {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  letter-spacing: 0.015em;
+  word-spacing: 0.06em;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle editorial notebook ruled lines on paper canvas */
+.notebook-paper-grid {
+  background-color: var(--paper-bg);
+  background-image:
+    linear-gradient(to bottom, rgba(160, 150, 132, 0.11) 1px, transparent 1px),
+    radial-gradient(rgba(120, 110, 95, 0.07) 1px, transparent 1px);
+  background-size: 100% 32px, 24px 24px;
+}
+
+.ces-high-contrast .notebook-paper-grid {
+  background-image: none;
+  background-color: #ffffff;
+}
+
+/* Animated SVG highlighter sweep */
+@keyframes highlighterDraw {
+  from {
+    stroke-dashoffset: 420;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.highlighter-path {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 0;
+  animation: highlighterDraw 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3D Flip Cards for Teacher Guide */
+.flip-card-perspective {
+  perspective: 1100px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 290px;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flip-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlighter-path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .flip-card-inner {
+    transition: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print optimization for screenshot / PDF report card */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-full {
+    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}

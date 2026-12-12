@@ -1,0 +1,8 @@
+{
+  "name": "Analizatorul vizual — Laborator interactiv de biologie (Clasa a XI-a)",
+  "description": "Lecție interactivă de biologie pentru clasa a XI-a dedicată analizatorului vizual: anatomia globului ocular, optica acomodării, fotochimia retinei, căile nervoase, lucrări practice, studii de caz clinic și ghid didactic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
